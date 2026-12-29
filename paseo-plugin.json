@@ -1,9 +1,10 @@
 {
-  "id": "paseo-latest-prompt",
-  "name": "Scroll to my prompt",
+  "id": "paseo-jump",
+  "name": "Prompt jump",
   "description": "Arrow buttons that jump the chat to the previous or next prompt of yours.",
+  "icon": "assets/icon.png",
+  "media": [],
   "requirements": {
     "paseo": ">=0.22.4"
-  },
-  "media": []
+  }
 }
