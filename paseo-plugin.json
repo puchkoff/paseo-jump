@@ -1,7 +1,7 @@
 {
   "id": "paseo-latest-prompt",
   "name": "Scroll to my prompt",
-  "description": "A composer button that scrolls the chat back to your latest prompt.",
+  "description": "Arrow buttons that jump the chat to the previous or next prompt of yours.",
   "requirements": {
     "paseo": ">=0.22.4"
   },
