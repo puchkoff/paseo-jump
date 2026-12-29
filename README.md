@@ -9,7 +9,9 @@ Two small arrow buttons above the Paseo composer for moving through a long chat:
 
 Handy after a long answer: one click on the up arrow takes you back to the prompt that started it.
 
-It works in the web and desktop apps only, because the plugin finds the prompts in the page. The chat list is virtualized, so older prompts that are not rendered yet appear after pressing the up arrow once more. Nothing leaves the page.
+It works in the web, desktop, iOS and Android apps. Older prompts that the chat has not loaded yet appear after pressing the up arrow once more. Nothing leaves the app.
+
+Paseo has no plugin API for scrolling the chat, so the plugin relies on app internals: test IDs in the page on web and desktop (`client/web.ts`), the chat's list component on phones (`client/native.ts`). A Paseo update can break either; on phones the buttons then show an error toast.
 
 ## Install
 

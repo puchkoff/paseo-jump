@@ -1,6 +1,6 @@
 import { Platform } from "react-native";
 
-// The only DOM access in the plugin. The SDK has no chat scroll API, so this finds the chat by the
+// Web and desktop only; phones use native.ts. The SDK has no chat scroll API, so this finds the chat by the
 // testIDs the Paseo app sets (packages/app/src/components/message.tsx and agent-stream-view).
 const CHAT = '[data-testid="agent-chat-scroll"]';
 const USER_MESSAGE = '[data-testid="user-message"]';

@@ -1,13 +1,28 @@
 import type { PluginClientContext } from "@getpaseo/plugin/client";
 import { ComposerPill } from "@getpaseo/plugin/client/ui";
+import { useRef } from "react";
+import { Platform } from "react-native";
+import { ChatLocator, type Direction, jumpPromptNative } from "./client/native";
 import { jumpPrompt, trackPress } from "./client/web";
 
+function JumpPill({ direction, icon, title }: { direction: Direction; icon: string; title: string }) {
+  const locator = useRef<ChatLocator>(null);
+  const jump = () =>
+    Platform.OS === "web" ? jumpPrompt(direction) : jumpPromptNative(locator.current, direction);
+  return (
+    <>
+      <ChatLocator ref={locator} />
+      <ComposerPill icon={icon} label="" title={title} onPress={jump} />
+    </>
+  );
+}
+
 function PrevPrompt() {
-  return <ComposerPill icon="ArrowUp" label="" title="Previous prompt" onPress={() => jumpPrompt("up")} />;
+  return <JumpPill direction="up" icon="ArrowUp" title="Previous prompt" />;
 }
 
 function NextPrompt() {
-  return <ComposerPill icon="ArrowDown" label="" title="Next prompt, or the end of the chat" onPress={() => jumpPrompt("down")} />;
+  return <JumpPill direction="down" icon="ArrowDown" title="Next prompt, or the end of the chat" />;
 }
 
 export default function contribute(client: PluginClientContext) {
